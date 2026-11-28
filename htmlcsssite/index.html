@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Magia da Web — HTML, CSS e a Viagem no Tempo</title>
+
+<!-- Fonte divertida (se não carregar, o navegador usa uma parecida) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. VARIÁVEIS — nossas "tintas" guardadas em potinhos
+   ============================================================ */
+:root{
+  --roxo:    #6c3ce9;
+  --rosa:    #ff4d94;
+  --amarelo: #ffd23f;
+  --azul:    #2ec4f1;
+  --verde:   #37d67a;
+  --escuro:  #1b1140;
+  --claro:   #fdf7ff;
+  --branco:  #ffffff;
+
+  --sombra:  0 10px 30px rgba(27, 17, 64, .13);
+  --sombra-g: 0 18px 40px rgba(27, 17, 64, .22);
+  --raio:    22px;
+}
+
+/* ============================================================
+   2. RESET E ESTILOS GERAIS
+   ============================================================ */
+*{ box-sizing: border-box; }
+
+html{
+  scroll-behavior: smooth;   /* rolagem suave ao clicar no menu */
+}
+
+body{
+  margin: 0;
+  font-family: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--escuro);
+  background: var(--claro);
+}
+
+h1, h2, h3{ line-height: 1.2; margin: 0 0 .5em; }
+
+p{ margin: 0 0 1em; }
+
+img{ max-width: 100%; }
+
+/* Caixa central que segura o conteúdo */
+.container{
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ============================================================
+   3. CAPA (HERO) — o céu colorido da nossa casa
+   ============================================================ */
+.hero{
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 90px 20px 120px;
+  color: #fff;
+  background: linear-gradient(135deg, #6c3ce9 0%, #a13ce9 45%, #ff4d94 100%);
+}
+
+/* Bolinhas de luz ao fundo */
+.hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,.22), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(255,210,63,.35), transparent 45%);
+  pointer-events: none;
+}
+
+/* Curva branca no pé da capa */
+.hero::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 70px;
+  background: var(--claro);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.hero .conteudo{ position: relative; z-index: 2; }
+
+.selo{
+  display: inline-block;
+  background: rgba(255,255,255,.22);
+  border: 2px solid rgba(255,255,255,.55);
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.hero h1{
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-weight: 800;
+  text-shadow: 0 6px 0 rgba(0,0,0,.12);
+}
+
+.hero .subtitulo{
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  font-weight: 600;
+  opacity: .95;
+  max-width: 640px;
+  margin: 0 auto 30px;
+}
+
+.botao{
+  display: inline-block;
+  background: var(--amarelo);
+  color: var(--escuro);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 14px 34px;
+  border-radius: 999px;
+  box-shadow: 0 8px 0 #d9a800;
+  transition: transform .15s, box-shadow .15s;
+}
+.botao:hover{
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #d9a800;
+  }
+  
+  /* Emojis flutuando */
+  .flutuante{
+    position: absolute;
+    font-size: 2.6rem;
+    opacity: .9;
+    animation: flutuar 5.5 ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .f1{ top: 12%;  left: 7%;  }
+.f2{ top: 20%;  right: 9%;  font-size: 3.2rem; animation-delay: .6s; }
+.f3{ bottom: 30%; left: 12%; animation-delay: 1.2s; }
+.f4{ bottom: 22%; right: 14%; animation-delay: 1.8s; }
+.f5{ top: 6%;   left: 46%;  font-size: 2rem;   animation-delay: 2.4s; }
+.f6{ bottom: 12%; left: 44%; font-size: 2.2rem; animation-delay: 3s; }
+
+@keyframes flutuar{
+  0%, 100%{ transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-22px) rotate(6deg); }
+}
+
+/* ============================================================
+   4. MENU DE NAVEGAÇÃO
+   ============================================================ */
+.menu{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(27,17,64,.10);
+}
+
+.menu a{
+  text-decoration: none;
+  color: var(--escuro);
+  font-weight: 600;
+  font-size: .95rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background .2s, color .2s, transform .2s;
+}
+.menu a:hover{
+  background: var(--roxo);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   5. SEÇÕES
+   ============================================================ */
+.secao{
+  padding: 80px 0;
+  scroll-margin-top: 80px; /* não deixa o menu cobrir o título */
+}
+
+.secao h2{
+  font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+  text-align: center;
+  margin-bottom: .3em;
+}
+
+.secao h2 em{
+  font-style: normal;
+  background: linear-gradient(90deg, var(--rosa), var(--roxo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro{
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 46px;
+  font-size: 1.1rem;
+  opacity: .85;
+}
+
+.fundo-claro{ background: var(--claro); }
+.fundo-branco{ background: var(--branco); }
+.fundo-roxo{
+  background: linear-gradient(160deg, #241455, #3b1f7a);
+  color: #fff;
+}
+.fundo-roxo .intro{ opacity: .9; }
+.fundo-roxo h2 em{
+  background: linear-gradient(90deg, var(--amarelo), var(--azul));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   6. CARTÕES
+   ============================================================ */
+.grade-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.grade-4{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.card{
+  background: #fff;
+  border-radius: var(--raio);
+  padding: 30px 28px;
+  box-shadow: var(--sombra);
+  border-top: 8px solid var(--roxo);
+  transition: transform .25s, box-shadow .25s;
+}
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-g);
+}
+
+.card .emoji{
+  display: block;
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.card h3{
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.card .ingles{
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  opacity: .55;
+  margin-bottom: 14px;
+}
+
+.card p{ margin-bottom: 0; }
+
+.card.html{ border-top-color: var(--amarelo); }
+.card.css { border-top-color: var(--rosa); }
+
+/* Cartões escuros (seção Web 4.0) */
+.card-escuro{
+  background: rgba(255,255,255,.08);
+  border: 2px solid rgba(255,255,255,.15);
+  border-radius: var(--raio);
+  padding: 26px 22px;
+  transition: transform .25s, background .25s, border-color .25s;
+}
+.card-escuro:hover{
+  transform: translateY(-8px);
+  background: rgba(255,255,255,.14);
+  border-color: var(--amarelo);
+}
+.card-escuro .emoji{
+  display: block;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+.card-escuro h3{ font-size: 1.15rem; margin-bottom: 8px; }
+.card-escuro p{ font-size: .95rem; margin: 0; opacity: .88; }
+
+/* ============================================================
+   7. BLOCO DE CÓDIGO
+   ============================================================ */
+.codigo{
+  background: #1b1140;
+  color: #7ee787;
+  padding: 16px 18px;
+  border-radius: 14px;
+  font-family: 'Courier New', monospace;
+  font-size: .85rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 18px 0 0;
+}
+.codigo .tag{ color: #ff9ecb; }
+.codigo .prop{ color: #7ecbff; }
+
+/* ============================================================
+   8. A CASA MÁGICA (HTML x HTML + CSS)
+   ============================================================ */
+.casas{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 640px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.casa{
+  width: 160px;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 10px 16px rgba(27,17,64,.12));
+}
+
+.telhado{
+  width: 0;
+  height: 0;
+  margin: 0 auto;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 62px solid #c9c9d4;
+  transition: border-bottom-color .35s;
+}
+
+.corpo{
+  position: relative;
+  width: 160px;
+  height: 115px;
+  background: #dedee6;
+  border-radius: 0 0 8px 8px;
+  transition: background .35s, box-shadow .35s;
+}
+
+.porta{
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 62px;
+  background: #b9b9c6;
+  border-radius: 8px 8px 0 0;
+  transition: background .35s;
+}
+
+.janela{
+  position: absolute;
+  top: 20px;
+  width: 30px;
+  height: 30px;
+  background: #f0f0f6;
+  border: 3px solid #c9c9d4;
+  border-radius: 4px;
+  transition: background .35s, border-color .35s, box-shadow .35s;
+}
+.janela.esq{ left: 12px; }
+.janela.dir{ right: 12px; }
+
+/* A casa "com estilo" — é aqui que o CSS entra! */
+.com-estilo .telhado{ border-bottom-color: var(--rosa); }
+.com-estilo .corpo{
+  background: linear-gradient(#fff4c9, var(--amarelo));
+  box-shadow: 0 14px 26px rgba(255,77,148,.35);
+}
+.com-estilo .porta{ background: var(--roxo); }
+.com-estilo .janela{
+  background: var(--azul);
+  border-color: #fff;
+  box-shadow: 0 0 14px var(--azul);
+}
+
+.legenda-casa{
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.legenda-casa.pequena{ opacity: .55; }
+
+/* ============================================================
+   9. LINHA DO TEMPO
+   ============================================================ */
+.linha-tempo{
+  list-style: none;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 0 0 34px;
+  border-left: 4px dashed rgba(108,60,233,.35);
+}
+
+.linha-tempo li{
+  position: relative;
+  padding: 0 0 38px 22px;
+}
+.linha-tempo li:last-child{ padding-bottom: 0; }
+
+.linha-tempo li::before{
+  content: "";
+  position: absolute;
+  left: -52px;
+  top: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--amarelo);
+  border: 4px solid var(--roxo);
+  box-shadow: 0 0 0 5px rgba(108,60,233,.12);
+}
+
+.fundo-roxo .linha-tempo{ border-left-color: rgba(255,255,255,.3); }
+.fundo-roxo .linha-tempo li::before{
+  background: var(--amarelo);
+  border-color: #fff;
+  box-shadow: 0 0 0 5px rgba(255,255,255,.12);
+}
+
+.ano{
+  display: inline-block;
+  background: var(--roxo);
+  color: #fff;
+  font-weight: 800;
+  font-size: .85rem;
+  letter-spacing: .5px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.fundo-roxo .ano{
+  background: var(--amarelo);
+  color: var(--escuro);
+}
+
+.linha-tempo h3{ font-size: 1.25rem; margin-bottom: 6px; }
+.linha-tempo p{ margin: 0; opacity: .9; }
+
+/* ============================================================
+   10. JANELA DO NAVEGADOR (o primeiro site do mundo)
+   ============================================================ */
+.navegador{
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--sombra-g);
+  border: 3px solid #2b2b3d;
+  background: #fff;
+}
+
+.barra-navegador{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #2b2b3d;
+}
+.bolinha{
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.bolinha.vermelha{ background: #ff5f57; }
+.bolinha.amarela { background: #febc2e; }
+.bolinha.verde   { background: #28c840; }
+
+.endereco{
+  flex: 1;
+  margin-left: 12px;
+  background: #ffffff;
+  color: #666;
+  font-family: 'Courier New', monospace;
+  font-size: .75rem;
+  padding: 5px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pagina-antiga{
+    padding: 28px 26px;
+    background: #e9e9e9;
+    color: #000;
+    font-family: 'Times New Roman', Times, Serif;
+    font-size: .95rem;
+    line-height: 1.6;
+    max-height: 420px;
+    overflow-y: auto;
+}
+.pagina-antiga h4{
+    font-size: 1.25rem;
+    margin: 0 0 14px;
+    text-align: center;
+}
+.pagina-antiga a{
+    color: #0000ee;
+    text-decoration: underline;
+}
+.pagina-antiga hr{
+    border:none;
+    border-top: 1px solid #999;
+    margin-top:18px 0;
+}
+
+.legenda-foto{
+    text-align: center;
+    font-size:.9rem;
+    opacity: .7;
+    margin-top: 18px;
+}
+
+/* ============================================================
+   11. CAIXINHAS SURPRESA (details/summary — só HTML!)
+   ============================================================ */
+   .surpresas{
+    display: grid;
+    gap: 14px;
+    max-width: 780px;
+    margin: 0 auto;
+   }
+
+   details{
+    background: #fff;
+    border-radius: 16px;
+    padding: 4px 22px;
+    box-shadow: var(--sombra);
+    border-left: 8px solid var(--azul);
+    transition: border-color .25;
+   }
+   details[open]{ border-left-color: var(--verde); }
+
+   summary{
+    cursor:pointer;
+    font-size: 800;
+    font-weight: 800;
+    padding: 16px 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+   }
+   summary::-webkit-details-marker{ display: none; }
+summary::before{
+  content: "➕";
+  font-size: .85rem;
+  transition: transform .25s;
+}
+details[open] summary::before{
+  content: "➖";
+}
+details p{
+  margin: 0 0 18px;
+  opacity: .9;
+}
+
+/* ============================================================
+   12. DICA / AVISO
+   ============================================================ */
+.dica{
+  background: linear-gradient(135deg, #fff8dc, #ffeaa0);
+  border-left: 8px solid var(--amarelo);
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-top: 34px;
+  font-size: 1rem;
+}
+.dica strong{ display: block; margin-bottom: 4px; }
+
+/* ============================================================
+   13. RODAPÉ
+   ============================================================ */
+.rodape{
+  background: var(--escuro);
+  color: #fff;
+  text-align: center;
+  padding: 50px 22px 40px;
+}
+.rodape .emoji-grande{
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 14px;
+}
+.rodape p{ margin: 0 0 10px; opacity: .85; font-size: .95rem; }
+.rodape a{
+  color: var(--amarelo);
+  text-decoration: none;
+  font-weight: 700;
+}
+.rodape a:hover{ text-decoration: underline; }
+.rodape .creditos{
+  font-size: .82rem;
+  opacity: .6;
+  margin-top: 22px;
+}
+
+/* ============================================================
+   14. RESPONSIVIDADE — a página se adapta a telas pequenas
+   ============================================================ */
+@media (max-width: 900px){
+  .grade-4{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px){
+  body{ font-size: 17px; }
+
+  .secao{ padding: 60px 0; }
+
+  .grade-2,
+  .casas{ grid-template-columns: 1fr; }
+
+  .hero{ padding: 70px 18px 100px; }
+
+  .flutuante{ font-size: 1.9rem; }
+  .f5, .f6{ display: none; }
+
+  .menu a{ font-size: .85rem; padding: 7px 12px; }
+
+  .linha-tempo{ padding-left: 26px; }
+  .linha-tempo li{ padding-left: 16px; }
+  .linha-tempo li::before{ left: -44px; }
+}
+
+@media (max-width: 480px){
+  .grade-4{ grid-template-columns: 1fr; }
+  .card{ padding: 24px 20px; }
+  .pagina-antiga{ padding: 20px 16px; font-size: .85rem; }
+}
+
+/* Respeita quem prefere menos animações */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation: none !important;
+    transition: none !important;
+  }
+  html{ scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     CAPA
+     ============================================================ -->
+<header class="hero" id="inicio">
+  <span class="flutuante f1">🧱</span>
+  <span class="flutuante f2">🎨</span>
+  <span class="flutuante f3">⏳</span>
+  <span class="flutuante f4">🚀</span>
+  <span class="flutuante f5">💻</span>
+  <span class="flutuante f6">✨</span>
+
+  <div class="conteudo">
+    <span class="selo">👩‍🚀 Aula de Programação para Crianças</span>
+    <h1>A Magia da Web</h1>
+    <p class="subtitulo">
+      HTML, CSS e a Viagem no Tempo 🕰️<br>
+      Descubra como os computadores mostram páginas incríveis para você!
+    </p>
+    <a href="#html-css" class="botao">Começar a viagem 🚀</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     MENU
+     ============================================================ -->
+<nav class="menu">
+  <a href="#inicio">🏠 Início</a>
+  <a href="#html-css">🧱 HTML &amp; CSS</a>
+  <a href="#historia">⏳ História</a>
+  <a href="#primeiro-site">🏛️ Primeiro site</a>
+  <a href="#web4">🚀 Web 4.0</a>
+  <a href="#surpresas">🎁 Surpresas</a>
+</nav>
+
+<!-- ============================================================
+     SEÇÃO 1 — HTML E CSS
+     ============================================================ -->
+<section class="secao fundo-claro" id="html-css">
+  <div class="container">
+
+    <h2>Bem-vindo ao mundo da <em>criação de sites</em>! 🌍</h2>
+    <p class="intro">
+      Construir uma página na internet é como construir uma <strong>casa mágica</strong>.
+      Primeiro a gente levanta as paredes… depois pinta tudo com as cores mais bonitas!
+    </p>
+
+    <!-- A casa sem estilo e a casa com estilo -->
+    <div class="casas">
+      <div>
+        <div class="casa sem-estilo">
+          <div class="telhado"></div>
+          <div class="corpo">
+            <div class="janela esq"></div>
+            <div class="janela dir"></div>
+            <div class="porta"></div>
+          </div>
+        </div>
+        <p class="legenda-casa pequena">Só HTML 🧱</p>
+      </div>
+
+      <div>
+        <div class="casa com-estilo">
+          <div class="telhado"></div>
+          <div class="corpo">
+            <div class="janela esq"></div>
+            <div class="janela dir"></div>
+            <div class="porta"></div>
+          </div>
+        </div>
+        <p class="legenda-casa">HTML + CSS 🎨</p>
+      </div>
+    </div>
+
+    <!-- Os dois cartões principais -->
+    <div class="grade-2">
+
+      <article class="card html">
+        <span class="emoji">🧱</span>
+        <h3>HTML</h3>
+        <span class="ingles">HyperText Markup Language</span>
+        <p>
+          Significa <strong>Linguagem de Marcação de Hipertexto</strong>.
+          Pense nele como os <strong>tijolos, paredes e telhado</strong> da nossa casa.
+          Ele decide o que existe na página: textos, títulos, botões e imagens.
+        </p>
+        <pre class="codigo"><code>&lt;<span class="tag">h1</span>&gt;Olá, mundo!&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">p</span>&gt;Eu sou uma página web!&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">img</span> src="gatinho.png"&gt;</code></pre>
+      </article>
+
+      <article class="card css">
+        <span class="emoji">🎨</span>
+        <h3>CSS</h3>
+        <span class="ingles">Cascading Style Sheets</span>
+        <p>
+          Significa <strong>Folhas de Estilo em Cascata</strong>.
+          Pense nele como a <strong>tinta colorida</strong>, os móveis bonitos,
+          as cortinas e os tapetes. Ele deixa tudo lindo e colorido!
+        </p>
+        <pre class="codigo"><code><span class="prop">h1</span> {
+  <span class="prop">color</span>: #ff4d94;
+  <span class="prop">font-size</span>: 40px;
+  <span class="prop">text-align</span>: center;
+}</code></pre>
+      </article>
+
+    </div>
+
+    <div class="dica">
+      <strong>💡 Dica de mestre:</strong>
+      O HTML diz <em>“o que é”</em> e o CSS diz <em>“como parece”</em>.
+      Os dois juntos constroem qualquer site do mundo — inclusive este aqui!
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SEÇÃO 2 — HISTÓRIA
+     ============================================================ -->
+<section class="secao fundo-branco" id="historia">
+  <div class="container">
+
+    <h2>⏳ Um pouco de <em>história</em></h2>
+    <p class="intro">
+      Por que o HTML e o CSS foram criados? Vamos voltar no tempo…
+    </p>
+
+    <p style="max-width:760px;margin:0 auto 46px;">
+      Antigamente, na década de 1990, a internet era apenas uma <strong>tela preta</strong>
+      cheia de textos simples em letras brancas, sem nenhuma cor ou enfeite legal.
+      Os cientistas precisavam de um jeito fácil para que computadores do mundo todo
+      compartilhassem pesquisas.
+    </p>
+
+    <ol class="linha-tempo">
+
+      <li>
+        <span class="ano">1991</span>
+        <h3>Nasce o HTML 🧱</h3>
+        <p>
+          O cientista <strong>Tim Berners-Lee</strong> inventou o HTML para que os
+          computadores pudessem compartilhar documentos e pesquisas entre si.
+          Era simples, mas funcionava!
+        </p>
+      </li>
+
+      <li>
+        <span class="ano">1996</span>
+        <h3>Nasce o CSS 🎨</h3>
+        <p>
+          Pouco depois, perceberam que apenas texto era muito sem graça.
+          Então inventaram o CSS para dar <strong>estilo e cor</strong> às páginas.
+        </p>
+      </li>
+
+      <li>
+        <span class="ano">2000s</span>
+        <h3>A Web fica colorida 🌈</h3>
+        <p>
+          Os sites ganharam imagens, animações, jogos e redes sociais.
+          A internet virou um lugar divertido para todo mundo!
+        </p>
+      </li>
+
+      <li>
+        <span class="ano">Hoje</span>
+        <h3>A Web fica inteligente 🤖</h3>
+        <p>
+          Estamos caminhando para a <strong>Web 4.0</strong>: inteligência artificial,
+          3D e experiências cada vez mais mágicas.
+        </p>
+      </li>
+
+    </ol>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SEÇÃO 3 — O PRIMEIRO SITE DA HISTÓRIA
+     ============================================================ -->
+<section class="secao fundo-roxo" id="primeiro-site">
+  <div class="container">
+
+    <h2>🏛️ Como era a internet <em>antes</em>?</h2>
+    <p class="intro">
+      Veja como era o primeiro site do mundo, criado no CERN em 1991.
+      Ele não tinha imagens coloridas, fundos divertidos ou botões modernos —
+      era apenas <strong>texto puro</strong> com links sublinhados em azul.
+    </p>
+
+    <!-- Janela de navegador feita 100% com CSS -->
+    <div class="navegador">
+      <div class="barra-navegador">
+        <span class="bolinha vermelha"></span>
+        <span class="bolinha amarela"></span>
+        <span class="bolinha verde"></span>
+        <span class="endereco">http://info.cern.ch/hypertext/WWW/TheProject.html</span>
+      </div>
+
+      <div class="pagina-antiga">
+        <h4>The World Wide Web project</h4>
+
+        <p>
+          The <strong>WorldWideWeb</strong> (W3) is a wide-area
+          <a href="#primeiro-site">hypermedia</a> information retrieval initiative
+          aiming to give universal access to a large universe of documents.
+        </p>
+
+        <p>
+          Everything there is online about W3 is linked directly or indirectly
+          to this document, including an
+          <a href="#primeiro-site">executive summary</a> of the project,
+          <a href="#primeiro-site">Mailing lists</a> ,
+          <a href="#primeiro-site">Policy</a> , November's
+          <a href="#primeiro-site">W3 news</a> ,
+          <a href="#primeiro-site">Frequently Asked Questions</a> .
+        </p>
+
+        <hr>
+
+        <p>
+          <a href="#primeiro-site">What's out there?</a><br>
+          Pointers to the world's online information, subjects , W3 servers, etc.
+        </p>
+
+        <p>
+          <a href="#primeiro-site">Help</a><br>
+          on the browser you are using
+        </p>
+
+        <p>
+          <a href="#primeiro-site">Software Products</a><br>
+          A list of W3 project components and their current state.
+        </p>
+
+        <hr>
+
+        <p style="font-size:.85rem;">
+          <a href="#primeiro-site">Tim BL</a> — CERN, 1991
+        </p>
+      </div>
+    </div>
+
+    <p class="legenda-foto">
+      📸 Recriação em HTML e CSS do primeiro site do mundo (1991) — puro texto e hiperlinks!
+    </p>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SEÇÃO 4 — WEB 4.0
+     ============================================================ -->
+<section class="secao fundo-roxo" id="web4">
+  <div class="container">
+
+    <h2>🚀 A Revolução da <em>Web 4.0</em></h2>
+    <p class="intro">
+      A tecnologia evoluiu muito! Hoje estamos caminhando para a era da
+      inteligência artificial super rápida, de sites que entendem o que você quer
+      antes de digitar, de experiências imersivas em 3D e de assistentes inteligentes
+      trabalhando juntos.
+    </p>
+
+    <div class="grade-4">
+
+      <div class="card-escuro">
+        <span class="emoji">🤖</span>
+        <h3>Inteligência Artificial</h3>
+        <p>Sites que aprendem e respondem às suas perguntas como um amigo.</p>
+      </div>
+
+      <div class="card-escuro">
+        <span class="emoji">🔮</span>
+        <h3>Antecipação</h3>
+        <p>Páginas que adivinham o que você procura antes de você terminar de digitar.</p>
+      </div>
+
+      <div class="card-escuro">
+        <span class="emoji">🕶️</span>
+        <h3>Mundos em 3D</h3>
+        <p>Experiências imersivas onde você entra dentro do site.</p>
+      </div>
+
+      <div class="card-escuro">
+        <span class="emoji">🌐</span>
+        <h3>Tudo conectado</h3>
+        <p>Assistentes inteligentes trabalhando juntos para tornar a internet mais mágica.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SEÇÃO 5 — CAIXINHAS SURPRESA
+     ============================================================ -->
+<section class="secao fundo-claro" id="surpresas">
+  <div class="container">
+
+    <h2>🎁 Caixinhas <em>surpersa</em></h2>
+    <p class="intro">
+        Clique em cada caixinha para descobrir a resposta. Curiosidade é o surperpoder 
+        de quem programa!
+    </p>
+
+    <div class="surpresa"
+    
+    <details>
+      <summary>o que é HTML, afinal?</summary>
+      <p>
+        HTML é a <strong>Liguagem de marcação</strong> que dá estrutura á página.
+        É ele que diz: "aqui vai um titulo", "aqui vai um parágrafo",
+        "aqui vai uma imagem". Sem HTML, o site seria uma folah em branco.
+      </p>
+    </details>
+
+    <details>
+      <summary>E o CSS, para que serve?</summary>
+      <p>
+        O CSS é o responsável pela <strong>aparência</strong>: cores, tamanhos,
+        espaçamentos, animações e até o visual em celulares.
+        Com ele, a mesma página pode ficar romântica, tecnológica ou divertida!
+      </p>
+    </details>
+
+    <details>
+      <summary>Quem inventou o HTML?</summary>
+      <p>
+        O britânico <strong>Tim Berners-Lee</strong>, em 1991, enquanto trabalhava
+        no CERN (na Suíça). Ele também criou o primeiro navegador e o primeiro site
+        do mundo - e isso continua funcionando até hoje!
+      </p>
+    </details>
+
+    <details>
+      <summary>Eu preciso de um computador potente para programar?</summary>
+      <p>
+        Não! para começar, basta um bloco de notas e um navegador.
+        Este site que você está vendo foi feito <strong>só com HTML e CSS</strong>,
+        sem nenhuma linguagem complicada.
+      </p>
+    </details>
+
+       <details>
+        <summary>Por que os links eram sempre azuis e sublinhados?</summary>
+        <p>
+          Porque, nos primeiros navegadores, não existia CSS para mudar as cores.
+          O navegador mostrava os links em <span style="color:#0000ee;text-decoration:underline;">azul sublinhado</span>
+          para as pessoas saberem que ali dava para clicar. Virou tradição!
+        </p>
+      </details>
+
+      </div>
+
+    </div>
+    </section>
+
+    <!-- ============================================================
+     RODAPÉ
+     ============================================================ -->
+     <footer class="rodape">
+      <span class="emoji-grande">✨🧱🎨🚀✨</span>
+      <p><strong>>A Magia da Web: HTML, CSS e a Viagem no Tempo</strong></p>
+      <p>Feito com muito HTML, muito CSS e zero JavaScript — para mostrar que a base é mágica!</p>
+      <p>Continue explorando: <a href="#inicio">volta ao início</a></p>
+      <p class="creditos">
+        Guia de Criação Web - Página 1 -
+        <a href="https://curso.midiajatai.com.br/" traget="-blank" rel="noopener">curso.midiajatai.com.br</a>
+      </p>
+     </footer>
+
+</body>
+</html>
